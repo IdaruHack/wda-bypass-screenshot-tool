@@ -11,6 +11,7 @@
     selectedHwnd: null,
     lastImageUrl: null,
     lastHwnd: null,
+    qtype: "general",  // 题型：general | single | multi
   };
 
   // -------- 工具函数 --------
@@ -229,7 +230,7 @@
       const resp = await fetch("/api/llm", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: ocrText }),
+        body: JSON.stringify({ text: ocrText, qtype: state.qtype }),
       });
       const data = await resp.json();
       if (!data.ok) throw new Error(data.error || "DeepSeek 调用失败");
@@ -318,6 +319,15 @@
     $("#filter-protected").addEventListener("change", renderWindowList);
     $("#filter-visible").addEventListener("change", renderWindowList);
     $("#search").addEventListener("input", renderWindowList);
+
+    // 题型按钮（单选切换）
+    $$(".qtype-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$(".qtype-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.qtype = btn.dataset.qtype;
+      });
+    });
 
     document.addEventListener("keydown", handleShortcut);
 

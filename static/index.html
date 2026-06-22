@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>窗口截图工具 · OCR + DeepSeek 解读</title>
-<link rel="stylesheet" href="/static/style.css" />
+<link rel="stylesheet" href="/static/style.css?v=3" />
 </head>
 <body>
 <header class="topbar">
@@ -71,7 +71,14 @@
   <!-- ============ 右侧：DeepSeek 解读 ============ -->
   <section class="panel panel-llm">
     <div class="panel-head">
-      <h2>🤖 DeepSeek 解读</h2>
+      <div class="panel-head-left">
+        <h2>🤖 DeepSeek 解读</h2>
+        <div class="qtype-group" role="group" aria-label="题型选择">
+          <button type="button" class="qtype-btn active" data-qtype="general">通用</button>
+          <button type="button" class="qtype-btn" data-qtype="single">单选题</button>
+          <button type="button" class="qtype-btn" data-qtype="multi">多选题</button>
+        </div>
+      </div>
       <span id="llm-status" class="status-tag status-pending">待解读</span>
     </div>
     <div id="llm-area" class="llm-area">
@@ -103,6 +110,6 @@
 
 <div id="toast" class="toast" style="display:none"></div>
 
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=3"></script>
 </body>
 </html>

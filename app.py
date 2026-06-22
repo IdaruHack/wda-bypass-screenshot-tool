@@ -331,12 +331,21 @@ def api_ocr():
 
 @app.route("/api/llm", methods=["POST"])
 def api_llm():
-    """把 OCR 文本交给 DeepSeek 解读。"""
+    """把 OCR 文本交给 DeepSeek 解读。
+
+    body: {"text": "...", "qtype": "general|single|multi"}
+      - general: 通用解读（默认）
+      - single:  单选题，加单选题专属 prompt
+      - multi:   多选题，加多选题专属 prompt
+    """
     try:
         body = request.get_json(force=True, silent=True) or {}
     except Exception:
         body = {}
     text = (body.get("text") or "").strip()
+    qtype = (body.get("qtype") or "general").strip()
+    if qtype not in ("general", "single", "multi"):
+        qtype = "general"
 
     if not text:
         return jsonify({"ok": False, "error": "无文本可解读"}), 400
@@ -352,10 +361,34 @@ def api_llm():
     import urllib.request
     import urllib.error
 
+    # 根据题型构造前置 prompt（放在最前面，后面接 OCR 文本）
+    if qtype == "single":
+        prefix = (
+            "下面是一道【单选题】的 OCR 识别内容（可能包含题干和若干选项 A/B/C/D）。\n"
+            "请按以下步骤作答：\n"
+            "1. 还原题目：整理题干与所有选项，修正 OCR 可能的错别字。\n"
+            "2. 分析每个选项：判断对错并简述理由。\n"
+            "3. 给出唯一正确答案：在末尾用 **【答案】X** 的格式明确标注。\n"
+            "若信息不足或无法判断，请说明原因。\n\n"
+        )
+    elif qtype == "multi":
+        prefix = (
+            "下面是一道【多选题】的 OCR 识别内容（可能包含题干和若干选项 A/B/C/D/E）。\n"
+            "请按以下步骤作答：\n"
+            "1. 还原题目：整理题干与所有选项，修正 OCR 可能的错别字。\n"
+            "2. 分析每个选项：判断对错并简述理由。\n"
+            "3. 给出所有正确答案：在末尾用 **【答案】X、Y、Z** 的格式明确标注全部正确选项。\n"
+            "注意：多选题可能有多个正确答案，请逐一判断，不要遗漏。\n\n"
+        )
+    else:
+        prefix = (
+            "以下是从一张截图中通过 OCR 识别出的文字内容。"
+            "请基于这些文字，简洁地总结其核心信息、识别可能的来源（如聊天/网页/代码/文档），"
+            "并提取关键要点。若文字不完整或有错别字，请合理推测。\n\n"
+        )
+
     prompt = (
-        "以下是从一张截图中通过 OCR 识别出的文字内容。"
-        "请基于这些文字，简洁地总结其核心信息、识别可能的来源（如聊天/网页/代码/文档），"
-        "并提取关键要点。若文字不完整或有错别字，请合理推测。\n\n"
+        f"{prefix}"
         f"OCR 文本：\n{text}\n\n"
         "请用中文回答，使用 Markdown 列表结构。"
     )

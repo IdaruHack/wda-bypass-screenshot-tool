@@ -95,18 +95,18 @@ kbd {
 }
 .btn-secondary:hover { background: #f9fafb; border-color: #d1d5db; }
 
-/* Main layout: 左右两栏 */
+/* Main layout: 左右两栏（左侧 2/5，右侧 3/5）*/
 main {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 3fr;
   gap: 12px;
   padding: 12px 16px;
   min-height: 0;
   overflow: hidden;
 }
 
-/* 左侧栏：上下分两段 */
+/* 左侧栏：上下分两段（窗口列表 + OCR 识别内容）*/
 .left-col {
   display: grid;
   grid-template-rows: 1fr 1fr;
@@ -252,6 +252,33 @@ main {
   padding: 14px 16px;
   font-size: 13px;
   line-height: 1.7;
+}
+
+/* 题型选择按钮组 */
+.qtype-group {
+  display: inline-flex;
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+.qtype-btn {
+  padding: 3px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.qtype-btn:hover { color: var(--text); }
+.qtype-btn.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
 }
 
 .llm-content { white-space: pre-wrap; word-break: break-word; }
