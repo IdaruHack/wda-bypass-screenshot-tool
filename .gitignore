@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 环境变量（含 API Key，勿提交）
+.env
+
+# 运行时缓存/日志
+.last_capture.png
+.last_capture.bmp
+.server.log
+
+# 测试输出
+test_cmd.png
+test_protected.png
+e2e_protected_capture.png
+ocr_test_image.png
+_tmp_*
+_verify_*
+
+# 临时下载的 HTML
+_cu126.html
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>窗口截图工具 · OCR + DeepSeek 解读</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🖼️</span>
+    <div>
+      <h1>窗口截图工具</h1>
+      <p>支持绕过 <code>WDA_EXCLUDEFROMCAPTURE</code> · 本地 OCR · DeepSeek 解读</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="btn-refresh" class="btn btn-secondary">🔄 刷新窗口列表</button>
+    <button id="btn-capture-shortcut" class="btn btn-primary" title="快捷键 Ctrl+Alt+S">
+      📸 截图 <kbd>Ctrl+Alt+S</kbd>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 左侧栏（上下两段）============ -->
+  <div class="left-col">
+    <!-- 上：窗口列表 -->
+    <section class="panel panel-windows">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <h2>窗口列表</h2>
+          <button id="btn-refresh-list" class="btn btn-primary btn-refresh" title="重新扫描窗口">
+            <span class="refresh-icon">🔄</span>
+            <span>刷新</span>
+          </button>
+        </div>
+        <div class="filters">
+          <label class="chip">
+            <input type="checkbox" id="filter-protected" checked />
+            <span>仅受保护</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" id="filter-visible" checked />
+            <span>仅可见</span>
+          </label>
+          <input type="text" id="search" placeholder="🔍 搜索..." class="search-input" />
+        </div>
+      </div>
+      <div id="window-list" class="window-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </section>
+
+    <!-- 下：OCR 识别内容 -->
+    <section class="panel panel-ocr">
+      <div class="panel-head">
+        <h2>🔤 OCR 识别</h2>
+        <span id="ocr-status" class="status-tag status-pending">待识别</span>
+      </div>
+      <div id="ocr-area" class="ocr-area">
+        <div class="placeholder-small">
+          <span class="mid-icon">📝</span>
+          <p>截图后自动识别</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 右侧：DeepSeek 解读 ============ -->
+  <section class="panel panel-llm">
+    <div class="panel-head">
+      <h2>🤖 DeepSeek 解读</h2>
+      <span id="llm-status" class="status-tag status-pending">待解读</span>
+    </div>
+    <div id="llm-area" class="llm-area">
+      <div class="placeholder-small">
+        <span class="mid-icon">🤖</span>
+        <p>截图 + OCR 完成后自动解读</p>
+        <p class="text-dim" style="font-size:11px;margin-top:6px">
+          流程：选窗口 → Ctrl+Alt+S 截图 → 自动 OCR → 自动 DeepSeek
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 左下角小图预览弹窗 ============ -->
+<div id="preview-popup" class="preview-popup" style="display:none">
+  <div class="popup-head">
+    <span id="popup-title">截图预览</span>
+    <div class="popup-actions">
+      <button id="btn-popup-download" class="btn btn-secondary btn-xs" title="下载">⬇️</button>
+      <button id="btn-popup-recapture" class="btn btn-secondary btn-xs" title="重新截图">🔁</button>
+      <button id="btn-popup-close" class="btn btn-secondary btn-xs" title="关闭">✕</button>
+    </div>
+  </div>
+  <div id="popup-image-area" class="popup-image-area">
+    <div class="loading"><span class="spinner"></span>截图中...</div>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
